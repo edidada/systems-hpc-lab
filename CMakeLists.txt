@@ -39,6 +39,14 @@ function(add_asm_lab target)
         target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:C>:/W4>)
     else()
         target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wall;-Wextra;-Wpedantic>)
+
+        if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+            target_compile_options(${target} PRIVATE
+                $<$<COMPILE_LANGUAGE:C>:-fno-tree-vectorize;-fno-tree-slp-vectorize>)
+        elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+            target_compile_options(${target} PRIVATE
+                $<$<COMPILE_LANGUAGE:C>:-fno-vectorize;-fno-slp-vectorize>)
+        endif()
     endif()
 
     add_test(NAME ${target} COMMAND ${target})

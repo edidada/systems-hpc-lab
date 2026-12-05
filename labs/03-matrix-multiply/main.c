@@ -14,10 +14,10 @@ static double absolute(double value)
 
 static int run_case(size_t n)
 {
-    double a[MAX_SIZE * MAX_SIZE];
-    double b[MAX_SIZE * MAX_SIZE];
-    double expected[MAX_SIZE * MAX_SIZE];
-    double actual[MAX_SIZE * MAX_SIZE];
+    double a[MAX_SIZE * MAX_SIZE] = {0.0};
+    double b[MAX_SIZE * MAX_SIZE] = {0.0};
+    double expected[MAX_SIZE * MAX_SIZE] = {0.0};
+    double actual[MAX_SIZE * MAX_SIZE] = {0.0};
     const size_t total = n * n;
 
     for (size_t i = 0; i < total; ++i) {

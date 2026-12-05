@@ -94,3 +94,6 @@ functional smoke test there.
   separately on supported Linux systems.
 - AVX2 variants run only when `cpu_has_avx2()` returns true. SSE2 is the
   baseline because every x86-64 CPU supports it.
+- The C reference loops are built without auto-vectorization so that the
+  `c_scalar` baseline remains scalar. GCC/Clang receive `-fno-*-vectorize`;
+  MSVC loops use `#pragma loop(no_vector)`.

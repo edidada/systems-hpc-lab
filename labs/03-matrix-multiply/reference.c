@@ -2,6 +2,9 @@
 
 void matrix_multiply_scalar(const double *a, const double *b, double *c, size_t n)
 {
+#if defined(_MSC_VER)
+#pragma loop(no_vector)
+#endif
     for (size_t i = 0; i < n; ++i) {
         for (size_t j = 0; j < n; ++j) {
             double sum = 0.0;
