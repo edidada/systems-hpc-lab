@@ -37,6 +37,7 @@ jobs:
           ./build/bin/cache_locality_lab --bench --quick
           ./build/bin/branch_prediction_lab --bench --quick
           ./build/bin/vector_filter_lab --bench --quick
+          ./build/bin/parallel_reduction_lab --bench --quick
 
       - name: Upload executable
         uses: actions/upload-artifact@v7

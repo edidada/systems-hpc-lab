@@ -76,7 +76,7 @@ labs/02-dot-product/
 
 ## 当前可构建内容
 
-六个实验的核心实现均为 NASM x86-64 汇编，C 代码只负责数据准备、正确性校验和测试入口：
+七个实验的核心实现均为 NASM x86-64 汇编，C/C++ 代码只负责数据准备、正确性校验、线程调度和测试入口：
 
 | 实验 | 汇编内核 | 说明 |
 | --- | --- | --- |
@@ -86,6 +86,7 @@ labs/02-dot-product/
 | `labs/04-cache-locality/` | `cache_locality.asm` | 行优先/列优先访问对比 |
 | `labs/05-branch-prediction/` | `branch_prediction.asm` | 分支版/无分支版计数 |
 | `labs/06-vector-filter/` | `vector_filter.asm` | 条件过滤与连续写出 |
+| `labs/07-parallel-reduction/` | `array_sum.asm` + `false_sharing.asm` | 多线程归约与 false sharing 对比 |
 
 公共 ABI 宏位于 `asm/x86_64_abi.inc`，统一处理：
 
@@ -108,8 +109,11 @@ labs/02-dot-product/
 | SIMD | SSE2、AVX2 内核 |
 | CPU 运行时分发 | `asm/cpu_features.asm` + `cpu_has_avx2()` |
 | Cache & Memory | `labs/04-cache-locality` 与不同矩阵规模 |
+| Multicore | `labs/07-parallel-reduction`：分块多线程归约、加速比与并行效率 |
+| False Sharing | `labs/07-parallel-reduction`：紧凑计数器 vs 64 字节填充计数器 |
+| NUMA | 尚未实现，当前只覆盖共享内存多核 |
 
-AVX2 内核只在 `cpu_has_avx2()` 检测通过时执行；SSE2 作为所有 x86-64 CPU 的基线。
+AVX2 内核只在 `cpu_has_avx2()` 检测通过时执行；SSE2 作为所有 x86-64 CPU 的基线。多线程实验复用工作线程，避免把线程创建开销计入被测区间。
 
 ## Benchmark
 
@@ -122,6 +126,7 @@ AVX2 内核只在 `cpu_has_avx2()` 检测通过时执行；SSE2 作为所有 x86
 ./build/bin/cache_locality_lab --bench
 ./build/bin/branch_prediction_lab --bench
 ./build/bin/vector_filter_lab --bench
+./build/bin/parallel_reduction_lab --bench
 ```
 
 输出包含最佳耗时、每元素纳秒数、有效 GB/s 和 checksum。详细的测试方法与限制见
