@@ -1,0 +1,10 @@
+#ifndef ARRAY_SUM_H
+#define ARRAY_SUM_H
+
+#include <stddef.h>
+#include <stdint.h>
+
+int64_t array_sum_scalar(const int64_t *values, size_t count);
+int64_t array_sum_asm(const int64_t *values, size_t count);
+
+#endif

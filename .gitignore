@@ -1,0 +1,14 @@
+build/
+cmake-build-*/
+CMakeUserPresets.json
+
+.vs/
+.idea/
+.vscode/
+
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.dSYM/
