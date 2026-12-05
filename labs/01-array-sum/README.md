@@ -1,19 +1,30 @@
 # Lab 01: Array Sum
 
-The first assembly lab computes the sum of a signed 64-bit integer array.
+The core kernels are hand-written NASM x86-64 assembly. The C implementation is
+the correctness oracle.
 
-- `array_sum_scalar` is the C reference implementation.
-- `array_sum_asm` is a hand-written x86-64 NASM implementation.
-- The program compares both results and returns a non-zero exit code on mismatch,
-  so CTest can verify the assembly implementation.
+| Variant | Purpose |
+| --- | --- |
+| `array_sum_asm` | ASM scalar baseline |
+| `array_sum_unroll4_asm` | 4x loop unrolling |
+| `array_sum_multi4_asm` | Four independent accumulators |
+| `array_sum_sse2_asm` | SSE2, two 64-bit lanes |
+| `array_sum_avx2_asm` | AVX2, four 64-bit lanes |
 
-The assembly uses the System V ABI on Linux/macOS and the Win64 ABI on Windows.
-macOS symbols receive the leading underscore required by Mach-O.
+The test covers zero length, odd lengths, and SIMD tail sizes. AVX2 is executed
+only when `cpu_has_avx2()` reports support.
 
-## Build
+## Build and test
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
+cmake --build build --config Release --target array_sum_lab
+ctest --test-dir build -C Release -R array_sum --output-on-failure
+```
+
+## Benchmark
+
+```bash
+./build/bin/array_sum_lab --bench
+./build/bin/array_sum_lab --bench --quick
 ```

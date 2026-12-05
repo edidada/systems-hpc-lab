@@ -31,6 +31,15 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Benchmark smoke
+        run: |
+          .\build\bin\Release\array_sum_lab.exe --bench --quick
+          .\build\bin\Release\dot_product_lab.exe --bench --quick
+          .\build\bin\Release\matrix_multiply_lab.exe --bench --quick
+          .\build\bin\Release\cache_locality_lab.exe --bench --quick
+          .\build\bin\Release\branch_prediction_lab.exe --bench --quick
+          .\build\bin\Release\vector_filter_lab.exe --bench --quick
+
       - name: Upload executable
         uses: actions/upload-artifact@v7
         with:

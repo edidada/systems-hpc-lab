@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(systems-hpc-lab VERSION 0.2.0 LANGUAGES C)
+project(systems-hpc-lab VERSION 0.3.0 LANGUAGES C)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -17,9 +17,23 @@ endif()
 
 enable_language(ASM_NASM)
 
+add_library(bench STATIC bench/bench.c)
+target_include_directories(bench PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/bench")
+
+if(MSVC)
+    target_compile_options(bench PRIVATE /W4)
+else()
+    target_compile_options(bench PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 function(add_asm_lab target)
-    add_executable(${target} ${ARGN})
-    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_executable(${target} ${ARGN} "${CMAKE_SOURCE_DIR}/asm/cpu_features.asm")
+    target_include_directories(${target} PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}"
+        "${CMAKE_SOURCE_DIR}/asm"
+        "${CMAKE_SOURCE_DIR}/bench"
+    )
+    target_link_libraries(${target} PRIVATE bench)
 
     if(MSVC)
         target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:C>:/W4>)

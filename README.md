@@ -93,7 +93,39 @@ labs/02-dot-product/
 - Mach-O 符号前导下划线。
 - ELF、COFF、Mach-O 的 C 符号命名。
 
-每个实验的 CTest 都会用 C 参考实现校验汇编结果。仓库当前只支持 x86-64。
+每个实验的 CTest 都会用 C 参考实现校验汇编结果，并覆盖零长度、奇数长度和 SIMD 尾部等边界条件。仓库当前只支持 x86-64。
+
+## 性能优化阶段
+
+代码按照 [`docs/00-performance-optimization-roadmap.md`](docs/00-performance-optimization-roadmap.md) 逐步实现：
+
+| 阶段 | 实现 |
+| --- | --- |
+| C Scalar | 各实验的 `reference.c` / `scalar.c` |
+| ASM Scalar | `array_sum_asm`、`dot_product_asm_scalar` 等 |
+| Loop Unrolling | `array_sum_unroll4_asm`、`dot_product_asm_unroll4` |
+| Multiple Accumulators | `array_sum_multi4_asm`、`dot_product_asm_multi4` |
+| SIMD | SSE2、AVX2 内核 |
+| CPU 运行时分发 | `asm/cpu_features.asm` + `cpu_has_avx2()` |
+| Cache & Memory | `labs/04-cache-locality` 与不同矩阵规模 |
+
+AVX2 内核只在 `cpu_has_avx2()` 检测通过时执行；SSE2 作为所有 x86-64 CPU 的基线。
+
+## Benchmark
+
+所有实验都支持 `--bench`，可使用 `--quick` 减少运行次数：
+
+```bash
+./build/bin/array_sum_lab --bench
+./build/bin/dot_product_lab --bench
+./build/bin/matrix_multiply_lab --bench
+./build/bin/cache_locality_lab --bench
+./build/bin/branch_prediction_lab --bench
+./build/bin/vector_filter_lab --bench
+```
+
+输出包含最佳耗时、每元素纳秒数、有效 GB/s 和 checksum。详细的测试方法与限制见
+[`docs/01-benchmark-methodology.md`](docs/01-benchmark-methodology.md)。
 
 ## 本地构建
 
@@ -107,8 +139,10 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## 持续集成
 
-GitHub Actions 使用三个独立工作流分别构建和测试：
+GitHub Actions 使用三个独立工作流分别构建、测试并运行 `--bench --quick` 冒烟测试：
 
 - `.github/workflows/ubuntu.yml`：Ubuntu x86-64
 - `.github/workflows/windows.yml`：Windows x64
 - `.github/workflows/macos.yml`：macOS x86-64（Intel runner）
+
+CI 上的 benchmark 结果只用于验证功能，不作为稳定性能基线。

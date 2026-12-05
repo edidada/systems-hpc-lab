@@ -6,5 +6,9 @@
 
 int64_t array_sum_scalar(const int64_t *values, size_t count);
 int64_t array_sum_asm(const int64_t *values, size_t count);
+int64_t array_sum_unroll4_asm(const int64_t *values, size_t count);
+int64_t array_sum_multi4_asm(const int64_t *values, size_t count);
+int64_t array_sum_sse2_asm(const int64_t *values, size_t count);
+int64_t array_sum_avx2_asm(const int64_t *values, size_t count);
 
 #endif
