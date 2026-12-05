@@ -76,11 +76,24 @@ labs/02-dot-product/
 
 ## 当前可构建内容
 
-`labs/01-array-sum/` 提供第一个 x86-64 汇编实验：
+六个实验的核心实现均为 NASM x86-64 汇编，C 代码只负责数据准备、正确性校验和测试入口：
 
-- C 标量参考实现。
-- NASM 手写数组求和实现，兼容 Linux/macOS 的 System V ABI 与 Windows 的 Win64 ABI。
-- CTest 自动比对 C 与汇编结果。
+| 实验 | 汇编内核 | 说明 |
+| --- | --- | --- |
+| `labs/01-array-sum/` | `array_sum.asm` | 顺序数组求和 |
+| `labs/02-dot-product/` | `dot_product.asm` | SSE2 双精度点积 |
+| `labs/03-matrix-multiply/` | `matrix_multiply.asm` | i-k-j 矩阵乘法，SSE2 更新 |
+| `labs/04-cache-locality/` | `cache_locality.asm` | 行优先/列优先访问对比 |
+| `labs/05-branch-prediction/` | `branch_prediction.asm` | 分支版/无分支版计数 |
+| `labs/06-vector-filter/` | `vector_filter.asm` | 条件过滤与连续写出 |
+
+公共 ABI 宏位于 `asm/x86_64_abi.inc`，统一处理：
+
+- Linux/macOS System V ABI 与 Windows Win64 ABI。
+- Mach-O 符号前导下划线。
+- ELF、COFF、Mach-O 的 C 符号命名。
+
+每个实验的 CTest 都会用 C 参考实现校验汇编结果。仓库当前只支持 x86-64。
 
 ## 本地构建
 

@@ -35,5 +35,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: systems-hpc-lab-windows-x64
-          path: build/bin/**/array_sum_lab*
+          path: build/bin/**/*
           if-no-files-found: error
